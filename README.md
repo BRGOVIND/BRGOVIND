@@ -74,7 +74,7 @@ Think **VS Code + Docker Desktop + MLflow + LM Studio + Postman**, but for local
 
 <div align="center">
 
-<img src="./assets/contributions-3d.svg" alt="3D contribution graph" width="560"/>
+<img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D contribution graph" width="100%"/>
 
 <br/><br/>
 
