@@ -74,12 +74,9 @@ Think **VS Code + Docker Desktop + MLflow + LM Studio + Postman**, but for local
 
 <div align="center">
 
-<img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D contribution graph" width="100%"/>
+<a href="https://raw.githubusercontent.com/BRGOVIND/BRGOVIND/main/assets/contrib-3d.svg"><img src="./assets/contrib-3d.svg" alt="3D contribution graph" width="100%"/></a>
 
-<br/><br/>
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=BRGOVIND&show_icons=true&theme=synthwave&hide_border=true"/>
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=BRGOVIND&layout=compact&theme=synthwave&hide_border=true"/>
+<sub>Updates daily. Click the graph and hover a bar to see the date and count.</sub>
 
 </div>
 
