@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds an animated isometric 3D contribution graph (black / white / red) as an SVG.
+"""Builds an animated isometric 3D contribution graph (black / white) as an SVG.
 
 Usage:
   GH_TOKEN=... USERNAME=... python3 contrib3d.py [output.svg]
@@ -11,7 +11,7 @@ from datetime import date, timedelta
 TW, TH = 20, 10          # tile width/height (isometric diamond)
 GAP = 1.6
 MAXH = 96
-W, H = 760, 490
+W, H = 760, 475
 
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
 totalContributions weeks{contributionDays{date contributionCount weekday}}}}}}"""
@@ -48,11 +48,11 @@ def demo():
     return total, weeks
 
 COLORS = {  # level: (top, left, right, stroke)
-    0: ("#1b1b1b", "#121212", "#0b0b0b", "#2a2a2a"),
-    1: ("#7d1010", "#590b0b", "#3b0707", "#9c1a1a"),
-    2: ("#b81212", "#830c0c", "#5a0808", "#d62a2a"),
-    3: ("#e82020", "#ad1414", "#7c0e0e", "#ff5a5a"),
-    4: ("#ffffff", "#ff2a2a", "#c01212", "#ffffff"),
+    0: ("#141414", "#0d0d0d", "#080808", "#222222"),
+    1: ("#5a5a5a", "#3d3d3d", "#2a2a2a", "#6e6e6e"),
+    2: ("#8c8c8c", "#626262", "#444444", "#a0a0a0"),
+    3: ("#c4c4c4", "#8f8f8f", "#636363", "#dcdcdc"),
+    4: ("#ffffff", "#e6e6e6", "#a8a8a8", "#ffffff"),
 }
 
 def height(c):
@@ -91,25 +91,23 @@ def build(total, weeks):
             f'<g class="{cls}" style="animation-delay:{delay:.2f}s">'
             f'<title>{label}</title>'
             f'{poly(left_f, left, stroke)}{poly(right_f, right, stroke)}{poly(top_f, top, stroke)}</g>')
-    first = days[0][2]; last = days[-1][2]
-    legend = "".join(
-        f'<rect x="{70 + i * 16}" y="458" width="11" height="11" fill="{COLORS[i][1] if i < 4 else COLORS[i][1]}" stroke="{COLORS[i][3]}" stroke-width="0.6"/>'
-        for i in range(5))
+    active = [dt for *_, dt, c in [(a,b,dd,cc) for a,b,dd,cc in days] if c > 0]
+    last = max(active) if active else days[-1][2]
     css = """
 .bar{transform-box:fill-box;transform-origin:50% 100%;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
 .bar:hover polygon{filter:brightness(1.7)}
 .hot{animation:rise .7s cubic-bezier(.2,.8,.2,1) both,glow 2.4s ease-in-out 1s infinite}
 @keyframes rise{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
-@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #ff2a2a)}50%{filter:drop-shadow(0 0 7px #ff2a2a)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #ffffff)}50%{filter:drop-shadow(0 0 7px #ffffff)}}
 @keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(900px)}}
 text{font-family:Consolas,'Courier New',monospace}
 """
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs>
 <style>{css}</style>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#140202"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
 <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity="0.035"/></pattern>
-<linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#ff2a2a" stop-opacity="0"/><stop offset="0.5" stop-color="#ff2a2a" stop-opacity="0.16"/><stop offset="1" stop-color="#ff2a2a" stop-opacity="0"/></linearGradient>
+<linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.07"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
 <clipPath id="frame"><rect width="{W}" height="{H}" rx="10"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
@@ -118,13 +116,9 @@ text{font-family:Consolas,'Courier New',monospace}
 <rect y="0" width="120" height="{H}" fill="url(#beam)" style="animation:sweep 6s linear infinite"/>
 {"".join(out)}
 </g>
-<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="10" fill="none" stroke="#ff2a2a" stroke-opacity="0.55"/>
-<text x="26" y="40" font-size="13" fill="#ff2a2a" letter-spacing="4">// CONTRIBUTIONS</text>
-<text x="26" y="82" font-size="42" font-weight="bold" fill="#ffffff">{total:,}</text>
-<text x="26" y="102" font-size="12" fill="#9a9a9a">{first}  &#8594;  {last}</text>
-<text x="26" y="468" font-size="11" fill="#9a9a9a">LESS</text>
-{legend}
-<text x="156" y="468" font-size="11" fill="#9a9a9a">MORE</text>
+<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.18"/>
+<text x="26" y="62" font-size="46" font-weight="bold" fill="#ffffff">{total:,}</text>
+<text x="28" y="88" font-size="12" fill="#8a8a8a" letter-spacing="2">LAST CONTRIBUTION  {last}</text>
 </svg>'''
 
 def main():
