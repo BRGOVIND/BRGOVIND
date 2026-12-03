@@ -3,12 +3,12 @@
 
 <img src="./assets/banner.svg" alt="B R Govind - cyberpunk banner" width="100%"/>
 
-<a href="https://github.com/BRGOVIND/REDFORGE"><img src="https://img.shields.io/badge/BUILDING-REDFORGE-ff2a6d?style=for-the-badge&logo=github&logoColor=white&labelColor=1b0b3a"/></a>
-<a href="https://www.redforge.site"><img src="https://img.shields.io/badge/WEB-redforge.site-05d9e8?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1b0b3a"/></a>
-<a href="https://www.linkedin.com/in/br-govind-39a315277"><img src="https://img.shields.io/badge/LINKEDIN-connect-f9c80e?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=1b0b3a"/></a>
-<a href="mailto:brgovind2005@gmail.com"><img src="https://img.shields.io/badge/MAIL-brgovind2005-ff2a6d?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1b0b3a"/></a>
+<a href="https://github.com/BRGOVIND/REDFORGE"><img src="https://img.shields.io/badge/BUILDING-REDFORGE-e11d1d?style=for-the-badge&logo=github&logoColor=white&labelColor=000000"/></a>
+<a href="https://www.redforge.site"><img src="https://img.shields.io/badge/WEB-redforge.site-111111?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=000000"/></a>
+<a href="https://www.linkedin.com/in/br-govind-39a315277"><img src="https://img.shields.io/badge/LINKEDIN-connect-111111?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=000000"/></a>
+<a href="mailto:brgovind2005@gmail.com"><img src="https://img.shields.io/badge/MAIL-brgovind2005-111111?style=for-the-badge&logo=gmail&logoColor=white&labelColor=000000"/></a>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=05D9E8&center=true&vCenter=true&width=700&lines=Building+AI-powered+products;Local-first+AI+engineering;Open+source+%7C+Python+%7C+TypeScript;Class+of+2027+%7C+Calicut%2C+Kerala" alt="typing intro"/>
+<img src="./assets/typing.svg" alt="typing intro" width="760"/>
 
 </div>
 
@@ -53,18 +53,18 @@ Think **VS Code + Docker Desktop + MLflow + LM Studio + Postman**, but for local
 
 <div align="center">
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![Python](https://img.shields.io/badge/Python-111111?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-111111?style=flat-square&logo=fastapi&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-111111?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-111111?style=flat-square&logo=react&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-111111?style=flat-square&logo=tailwindcss&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-111111?style=flat-square&logo=dart&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-111111?style=flat-square&logo=flutter&logoColor=white)
+![Java](https://img.shields.io/badge/Java-111111?style=flat-square&logo=openjdk&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-111111?style=flat-square&logo=sqlite&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-111111?style=flat-square&logo=ollama&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-111111?style=flat-square&logo=docker&logoColor=white)
+![Git](https://img.shields.io/badge/Git-111111?style=flat-square&logo=git&logoColor=white)
 
 </div>
 
