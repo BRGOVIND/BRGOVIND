@@ -44,6 +44,8 @@ Think **VS Code + Docker Desktop + MLflow + LM Studio + Postman**, but for local
 | Project | What it is | Stack |
 |---|---|---|
 | [**DHWANI**](https://github.com/k0w4lzk1/DHWANI) | AI-powered personal health management for rural India, designed around low digital literacy | Dart |
+| [**NatureVision**](https://github.com/BRGOVIND/naturevision) | **Geospatial AI** that maps land cover and tracks vegetation changes using Sentinel-2 satellite imagery | Python |
+| [**Ari Plot Intelligence**](https://github.com/BRGOVIND/ari-plot-intelligence-bangkok) | **3D geospatial analysis** showing how road width and setbacks shape building envelopes in Ari, Bangkok | TypeScript, MapLibre, Three.js |
 | [**knowledge-archaeologist**](https://github.com/BRGOVIND/knowledge-archaeologist) | AI Slack agent that digs up organizational knowledge | Python |
 | [**mineBro**](https://github.com/BRGOVIND/mineBro) | A small AI companion for Minecraft | Java |
 
