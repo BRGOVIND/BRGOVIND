@@ -2,7 +2,7 @@ name: Update 3D contribution graph
 
 on:
   schedule:
-    - cron: "0 18 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,20 +13,44 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-3d-main
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate graph
+        with:
+          ref: main
+      - name: Generate and publish graph
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
-        run: python3 .github/scripts/contrib3d.py assets/contrib-3d.svg
-      - name: Commit and push
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add assets/contrib-3d.svg
-          git diff --staged --quiet || git commit -m "Update 3D contribution graph"
-          git push
+          for attempt in 1 2 3; do
+            python3 .github/scripts/contrib3d.py assets/contrib-3d.svg
+            git add assets/contrib-3d.svg
+            if git diff --staged --quiet; then
+              echo "Graph is up to date."
+              exit 0
+            fi
+            git commit -m "Update 3D contribution graph"
+            # Give both the embedded image and its link a fresh URL before pushing.
+            revision=$(git rev-parse HEAD)
+            sed -i -E "s|(https://raw\.githubusercontent\.com/$GITHUB_REPOSITORY/)[0-9a-f]{40}(/assets/contrib-3d\.svg)|\1${revision}\2|g" README.md
+            git add README.md
+            git commit -m "Point profile to the latest graph"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              # Rebuild on the new tip if another commit landed during generation.
+              git fetch origin main
+              git switch --detach FETCH_HEAD
+            fi
+          done
+          exit 1
