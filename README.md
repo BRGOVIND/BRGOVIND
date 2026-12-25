@@ -76,7 +76,7 @@ Think **VS Code + Docker Desktop + MLflow + LM Studio + Postman**, but for local
 
 <div align="center">
 
-<a href="https://raw.githubusercontent.com/BRGOVIND/BRGOVIND/f1fe88b33f3cf066ba3dc36b14e017ed13a516a9/assets/contrib-3d.svg"><img src="https://raw.githubusercontent.com/BRGOVIND/BRGOVIND/f1fe88b33f3cf066ba3dc36b14e017ed13a516a9/assets/contrib-3d.svg" alt="3D contribution graph" width="100%"/></a>
+<a href="https://raw.githubusercontent.com/BRGOVIND/BRGOVIND/91d071c52f0d683ef59666117f55b588ae6729f6/assets/contrib-3d.svg"><img src="https://raw.githubusercontent.com/BRGOVIND/BRGOVIND/91d071c52f0d683ef59666117f55b588ae6729f6/assets/contrib-3d.svg" alt="3D contribution graph" width="100%"/></a>
 
 <sub>Checks for updates hourly. Click the graph and hover a bar to see the date and count.</sub>
 
